@@ -3,141 +3,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tabela 6 Provas CFC/FGV - Questões 1 a 50</title>
+<title>Mapa Mental - Lançamentos Contábeis</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f8fb;color:#111827;padding:18px}
-.container{max-width:1500px;margin:auto;background:white;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.10);overflow:hidden}
-.header{background:#082755;color:white;padding:24px}
-.header h1{margin:0;font-size:30px;line-height:1.1}
-.header p{margin:8px 0 0;color:#dbeafe;font-size:15px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;padding:16px;background:#eef4ff;border-bottom:1px solid #d7e4f7}
-input{flex:1;min-width:240px;padding:13px;border:1px solid #b9c9df;border-radius:12px;font-size:15px}
-button{padding:13px 18px;border:0;border-radius:12px;background:#0b2f66;color:white;font-weight:800;cursor:pointer;font-size:15px}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:1050px}
-th{background:#f8fafc;color:#0f172a;font-weight:900;font-size:15px;position:sticky;top:0;z-index:2}
-th,td{border-bottom:1px solid #e5e7eb;padding:14px 16px;text-align:left;vertical-align:top;line-height:1.45}
-td{font-size:15px}
-.q{font-weight:900;color:#082755;background:#f8fafc;position:sticky;left:0;z-index:1;width:60px;text-align:center}
-tr:hover td{background:#fff7db}
-tr:hover .q{background:#ffeeb0}
-.footer{padding:16px;text-align:center;color:#475569;font-size:13px;background:#f8fafc}
-mark{background:#ffd166;border-radius:4px;padding:1px 3px}
-@media(max-width:700px){
- body{padding:8px}
- .header h1{font-size:22px}
- th,td{padding:12px 10px;font-size:13px}
- .controls{padding:10px}
+:root {
+  --navy:#071a3d;
+  --navy2:#0d2f66;
+  --gold:#f8c93a;
+  --gold2:#ffe895;
+  --blue:#dcecff;
+  --white:#ffffff;
+  --dark:#101828;
+  --green:#0d8f52;
+  --red:#d32032;
 }
-@media print{
- body{background:white;padding:0}
- .container{box-shadow:none;border-radius:0}
- .controls,.footer{display:none}
- .header{background:white;color:black;border-bottom:2px solid #000}
- .header p{color:black}
- table{min-width:100%;font-size:9px}
- th,td{padding:6px;font-size:9px;border:1px solid #999}
- .q{position:static;background:#eee;color:black}
- th{position:static;background:#eee;color:black}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(248,201,58,.38), transparent 28%),
+    linear-gradient(145deg, #061126 0%, #08275a 55%, #061126 100%);
+  color:var(--white);
+  min-height:100vh;
+  overflow:hidden;
+}
+.app {
+  width:100%;
+  max-width:560px;
+  height:100vh;
+  margin:0 auto;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.top {
+  background:rgba(255,255,255,.08);
+  border:3px solid var(--gold);
+  border-radius:22px;
+  padding:12px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+.top .course {
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.5px;
+  color:var(--gold2);
+  text-transform:uppercase;
+}
+.top h1 {
+  margin:5px 0 0;
+  font-size:25px;
+  line-height:1.05;
+  text-transform:uppercase;
+  color:#fff;
+}
+.progress-wrap {
+  height:14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.24);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.35);
+}
+.progress {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--gold), #fff4b5);
+  transition:.25s;
+}
+.card {
+  flex:1;
+  overflow-y:auto;
+  background:linear-gradient(180deg, #ffffff, #f6f9ff);
+  color:var(--dark);
+  border:4px solid var(--gold);
+  border-radius:28px;
+  padding:18px;
+  box-shadow:0 18px 42px rgba(0,0,0,.46);
+}
+.badge {
+  display:inline-block;
+  background:var(--navy);
+  color:var(--gold);
+  border-radius:999px;
+  padding:8px 14px;
+  font-weight:900;
+  font-size:15px;
+  margin-bottom:10px;
+}
+.card h2 {
+  margin:0 0 14px;
+  color:var(--navy);
+  font-size:29px;
+  line-height:1.05;
+  text-align:center;
+  text-transform:uppercase;
+}
+.card h3 {
+  margin:9px 0 8px;
+  font-size:22px;
+  color:var(--navy2);
+  text-transform:uppercase;
+}
+.card p, .card li {
+  font-size:20px;
+  line-height:1.38;
+}
+.big { font-size:22px !important; }
+.mental, .goldbox {
+  background:#eef5ff;
+  border-left:9px solid var(--navy2);
+  border-radius:18px;
+  padding:12px;
+  margin:11px 0;
+  box-shadow:0 5px 14px rgba(16,24,40,.08);
+}
+.goldbox {
+  border-left-color:var(--gold);
+  background:#fff9df;
+}
+.entry {
+  background:white;
+  border:2px solid #d7e4f7;
+  border-radius:13px;
+  padding:10px 11px;
+  margin:7px 0;
+  font-size:22px;
+  font-weight:900;
+}
+.deb {
+  color:var(--green);
+  font-weight:1000;
+}
+.cred {
+  color:var(--red);
+  font-weight:1000;
+}
+.macete {
+  background:linear-gradient(90deg, var(--navy), var(--navy2));
+  color:white;
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:12px;
+  margin:10px 0;
+  font-size:21px;
+  font-weight:900;
+}
+table {
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  border-radius:16px;
+  font-size:18px;
+}
+th {
+  background:var(--navy);
+  color:var(--gold);
+  padding:10px;
+}
+td {
+  background:#f2f7ff;
+  padding:10px;
+  border-bottom:2px solid #d9e6f7;
+  font-weight:800;
+}
+.final {
+  text-align:center;
+  padding:25px 8px;
+}
+.final h2 {
+  font-size:32px;
+  color:var(--navy);
+}
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:9px;
+}
+button {
+  min-height:58px;
+  border:0;
+  border-radius:18px;
+  background:linear-gradient(180deg, #ffe477, var(--gold));
+  color:var(--navy);
+  font-size:18px;
+  font-weight:1000;
+  cursor:pointer;
+  box-shadow:0 7px 0 #a77c05;
+}
+button:active {
+  transform:translateY(4px);
+  box-shadow:0 3px 0 #a77c05;
+}
+.info {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  font-weight:900;
+  font-size:14px;
+  padding:0 4px;
+}
+.footer {
+  text-align:center;
+  font-size:12px;
+  font-weight:900;
+  color:#fff;
+  opacity:.95;
+}
+#printBtn {
+  position:fixed;
+  top:12px;
+  right:12px;
+  z-index:10;
+  width:auto;
+  min-height:auto;
+  padding:10px 12px;
+  font-size:13px;
+  border-radius:12px;
+}
+@media (max-width:390px){
+  .card h2 { font-size:25px; }
+  .entry { font-size:20px; }
+  .card p, .card li { font-size:18px; }
+  button { font-size:16px; }
+}
+@media print {
+  body { background:white; overflow:auto; }
+  .app { height:auto; max-width:100%; display:block; }
+  .top,.controls,.info,.progress-wrap,.footer,#printBtn { display:none; }
+  .card { box-shadow:none; border:2px solid #111; page-break-after:always; overflow:visible; margin-bottom:20px; }
 }
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <h1>CONSOLIDAÇÃO DAS 6 PROVAS CFC/FGV</h1>
-    <p>Questões 1 a 50 organizadas por tópicos — 2024.1, 2024.1 RS, 2024.2, 2025.1, 2025.2 e 2026.1.</p>
+<button id="printBtn" onclick="window.print()">🖨️ Imprimir PDF</button>
+<div class="app">
+  <div class="top">
+    <div class="course">Curso de Contabilidade Professor Moreira</div>
+    <h1>Mapa Mental<br>Lançamentos Contábeis</h1>
   </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="card" id="card"></div>
   <div class="controls">
-    <input id="busca" placeholder="Pesquisar por assunto, norma ou questão..." oninput="filtrar()">
-    <button onclick="window.print()">🖨️ Imprimir / PDF</button>
-    <button onclick="limpar()">🔄 Limpar busca</button>
+    <button onclick="prevSlide()">⬅️ VOLTAR</button>
+    <button onclick="restart()">🔄 REINICIAR</button>
+    <button onclick="nextSlide()">PRÓXIMA ➡️</button>
   </div>
-  <div class="tablewrap">
-    <table id="tabela">
-      <thead>
-        <tr>
-          <th>Q</th>
-          <th>2024.1</th>
-          <th>2024.1 RS</th>
-          <th>2024.2</th>
-          <th>2025.1</th>
-          <th>2025.2</th>
-          <th>2026.1</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="q">1</td><td>Português – Interpretação</td><td>Português – Ordem direta</td><td>Português – Interpretação</td><td>Português – Interpretação</td><td>Português – Definições</td><td>Português – Interpretação</td></tr>
-<tr><td class="q">2</td><td>Português – Adjetivos</td><td>Português – Oposição</td><td>Português – Causa</td><td>Português – Interpretação</td><td>Português – Substituição lexical</td><td>Português – Precisão numérica</td></tr>
-<tr><td class="q">3</td><td>Juros Compostos</td><td>Taxas e Juros</td><td>Probabilidade</td><td>Probabilidade</td><td>Payback Descontado</td><td>Sistema SAC</td></tr>
-<tr><td class="q">4</td><td>Probabilidade</td><td>Estatística</td><td>Ganho Real e Inflação</td><td>Payback Simples</td><td>Série Uniforme</td><td>Distribuição Normal</td></tr>
-<tr><td class="q">5</td><td>Direito Objetivo/Subjetivo</td><td>Liberdade de Associação</td><td>Prescrição</td><td>Princípios da Administração</td><td>Lei 14.133/21</td><td>Alteração Contratual</td></tr>
-<tr><td class="q">6</td><td>Aviso Prévio</td><td>Licitação e Contratos</td><td>Comoriência</td><td>Limitações ao Poder de Tributar</td><td>Conceito de Tributo</td><td>Registro de Preços</td></tr>
-<tr><td class="q">7</td><td>Espécies Tributárias</td><td>Assistência Social</td><td>Vigência Tributária</td><td>Obrigação Tributária</td><td>Simples Nacional</td><td>Concessão de Serviços</td></tr>
-<tr><td class="q">8</td><td>Ética – Agravantes</td><td>Ética – Transferência</td><td>Ética – Honorários</td><td>Ética Profissional</td><td>Publicidade do Contador</td><td>NBC PG 01</td></tr>
-<tr><td class="q">9</td><td>Ética – Deveres</td><td>Ética – Atenuantes</td><td>Proposta de Serviços</td><td>Publicidade Profissional</td><td>NBC PG 100</td><td>Independência do Auditor</td></tr>
-<tr><td class="q">10</td><td>Ética</td><td>Código de Ética</td><td>Ética</td><td>NBC TG 25</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td></tr>
-<tr><td class="q">11</td><td>Estrutura Conceitual</td><td>NBC TG 27</td><td>Teoria Contábil</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td></tr>
-<tr><td class="q">12</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Patrimônio Líquido</td><td>Imobilizado</td></tr>
-<tr><td class="q">13</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td><td>Estrutura Conceitual</td></tr>
-<tr><td class="q">14</td><td>Continuidade</td><td>Capital Financeiro</td><td>Conceito de Passivo</td><td>Representação Fidedigna</td><td>NBC TG 28</td><td>NBC TG 22</td></tr>
-<tr><td class="q">15</td><td>NBC TG 04</td><td>CPC 01</td><td>Conceito de Capital</td><td>NBC TG 26</td><td>NBC TG 31</td><td>NBC TG 32</td></tr>
-<tr><td class="q">16</td><td>NBC TG 18</td><td>NBC TG 28</td><td>Estrutura das NBCs</td><td>NBC TG 31</td><td>NBC TG 01</td><td>NBC TG 47</td></tr>
-<tr><td class="q">17</td><td>NBC TG 48</td><td>CPC 22</td><td>NBC TG 27</td><td>Elementos das DC</td><td>Goodwill</td><td>NBC TG 06</td></tr>
-<tr><td class="q">18</td><td>NBC TG 24</td><td>Estrutura das NBCs</td><td>Materialidade</td><td>NBC TG 25</td><td>DVA</td><td>DFC</td></tr>
-<tr><td class="q">19</td><td>Resultado por Ação</td><td>Usuários das DC</td><td>NBC TG 25</td><td>DVA</td><td>Depreciação</td><td>Intangível</td></tr>
-<tr><td class="q">20</td><td>NBC TG 16</td><td>CMPM</td><td>DFC</td><td>DVA</td><td>Elementos das DC</td><td>Estoques</td></tr>
-<tr><td class="q">21</td><td>NBC TG 47</td><td>Imobilizado x PPI</td><td>Estoques</td><td>DVA</td><td>Combinação de Negócios</td><td>DVA</td></tr>
-<tr><td class="q">22</td><td>NBC TG 27</td><td>Ativo Circulante</td><td>Despesas Antecipadas</td><td>Passivo Contingente</td><td>Influência Significativa</td><td>DRE</td></tr>
-<tr><td class="q">23</td><td>NBC TG 01</td><td>NBC TG 26 – DRE</td><td>Competência</td><td>Competência</td><td>CMV</td><td>Impairment</td></tr>
-<tr><td class="q">24</td><td>Reservas de Capital</td><td>Resultado Abrangente</td><td>Passivo C/NC</td><td>Imobilizado</td><td>Provisões</td><td>Venda de Mercadorias</td></tr>
-<tr><td class="q">25</td><td>DFC</td><td>DFC Indireto</td><td>DVA</td><td>Ativo Contingente</td><td>Competência</td><td>Provisões</td></tr>
-<tr><td class="q">26</td><td>DVA</td><td>DVA</td><td>Consolidação</td><td>Competência</td><td>CMPM</td><td>DFC</td></tr>
-<tr><td class="q">27</td><td>Notas Explicativas</td><td>Participação Não Controladores</td><td>Imobilizado</td><td>Imobilizado</td><td>DFC</td><td>Consolidação</td></tr>
-<tr><td class="q">28</td><td>NBC TG 02</td><td>Consolidação</td><td>Demonstrações Financeiras</td><td>Balanço Patrimonial</td><td>Impairment</td><td>Natureza das Contas</td></tr>
-<tr><td class="q">29</td><td>Ordem do Ativo</td><td>Variação Cambial</td><td>Tributos sobre Lucro</td><td>Competência</td><td>Receita na DRE</td><td>Estoques</td></tr>
-<tr><td class="q">30</td><td>CMV</td><td>Provisões</td><td>Reservas de Lucros</td><td>Classificação de Contas</td><td>PEPS</td><td>Equivalência Patrimonial</td></tr>
-<tr><td class="q">31</td><td>PEPS</td><td>Classificação dos Ativos</td><td>NBC TG 25</td><td>Patrimônio Líquido</td><td>DRE/DRA</td><td>Perdas de Estoques</td></tr>
-<tr><td class="q">32</td><td>Despesas Antecipadas</td><td>Capital Social</td><td>Depreciação/Baixa</td><td>Consolidação</td><td>NBC TG 47</td><td>Mantido para Venda</td></tr>
-<tr><td class="q">33</td><td>Equação Patrimonial</td><td>Natureza das Contas</td><td>Método Natureza/Função</td><td>Imobilizado</td><td>NBC TG 06</td><td>Influência Significativa</td></tr>
-<tr><td class="q">34</td><td>Imobilizado</td><td>Competência</td><td>DFC</td><td>Depreciação</td><td>Mantido para Venda</td><td>Ajuste a Valor Presente</td></tr>
-<tr><td class="q">35</td><td>Natureza das Contas</td><td>Valor Justo</td><td>Divulgação de Estoques</td><td>Custeio Variável</td><td>Terminologia de Custos</td><td>Custo Padrão</td></tr>
-<tr><td class="q">36</td><td>Ativo Circulante</td><td>Intangível</td><td>Notas Explicativas</td><td>Custos Fixos</td><td>Erros de Estoque</td><td>Custeio por Absorção</td></tr>
-<tr><td class="q">37</td><td>Custo Padrão</td><td>Terminologia de Custos</td><td>PEPS</td><td>Departamentalização</td><td>Absorção x Variável</td><td>Rateio de Custos</td></tr>
-<tr><td class="q">38</td><td>Custo de Oportunidade</td><td>Ponto de Equilíbrio</td><td>Equivalente de Produção</td><td>Terminologia de Custos</td><td>ABC</td><td>Custos, Despesas e Investimentos</td></tr>
-<tr><td class="q">39</td><td>Análise das DC</td><td>Margem de Segurança</td><td>Custo Padrão</td><td>Ponto de Equilíbrio</td><td>Estrutura Patrimonial</td><td>Liquidez</td></tr>
-<tr><td class="q">40</td><td>Restrição de Produção</td><td>Endividamento Geral</td><td>ABC</td><td>Preço de Transferência</td><td>Restrição de Produção</td><td>Ciclo Operacional</td></tr>
-<tr><td class="q">41</td><td>Análise Vertical/Horizontal</td><td>Custo Perdido</td><td>Análise Horizontal</td><td>Liquidez</td><td>Custo Padrão</td><td>Ponto de Equilíbrio</td></tr>
-<tr><td class="q">42</td><td>Liquidez Corrente</td><td>Ciclo Financeiro</td><td>Liquidez Imediata</td><td>Princípios Orçamentários</td><td>Ativo Imobilizado Público</td><td>NCG</td></tr>
-<tr><td class="q">43</td><td>Despesa Exercícios Anteriores</td><td>Receita sem Contraprestação</td><td>Contratos Administrativos</td><td>NBC TSP – Relevância</td><td>DFC Setor Público</td><td>Anulação de Empenho</td></tr>
-<tr><td class="q">44</td><td>Receita com Contraprestação</td><td>Redução ao Valor Recuperável</td><td>MCASP – Controle</td><td>Usuários dos RCPGs</td><td>Receita sem Contraprestação</td><td>Concessão Pública</td></tr>
-<tr><td class="q">45</td><td>Classificação da Despesa</td><td>Provisões Públicas</td><td>Receitas Correntes</td><td>EVA</td><td>Orçamento Empresarial</td><td>Princípios Orçamentários</td></tr>
-<tr><td class="q">46</td><td>Compliance/Governança</td><td>Compliance</td><td>Compliance</td><td>Planejamento Estratégico</td><td>Controladoria/Compliance</td><td>Planejamento</td></tr>
-<tr><td class="q">47</td><td>Evidência de Auditoria</td><td>Objetivo da Auditoria</td><td>Asseguração</td><td>Uso de Especialista</td><td>Recálculo</td><td>Fraude</td></tr>
-<tr><td class="q">48</td><td>Opinião Adversa</td><td>Tipos de Opinião</td><td>Controle Interno</td><td>Parágrafo de Ênfase</td><td>Planejamento de Auditoria</td><td>Risco de Auditoria</td></tr>
-<tr><td class="q">49</td><td>Procedimentos Periciais</td><td>NBC TP/PP 01</td><td>Objetivo da Perícia</td><td>Laudo/Parecer</td><td>NBC TP 01</td><td>Cálculo de Férias</td></tr>
-<tr><td class="q">50</td><td>Honorários Periciais</td><td>CNPC/EQT</td><td>Apuração de Haveres</td><td>NBC PP 01</td><td>Parecer Pericial</td><td>Prazo do Perito</td></tr>
-      </tbody>
-    </table>
+  <div class="info">
+    <span id="counter"></span>
+    <span>FGV • CFC</span>
   </div>
-  <div class="footer">
-    Curso de Contabilidade Professor Moreira • WhatsApp: (61) 98532-3574 • Mapa de Incidência FGV/CFC
-  </div>
+  <div class="footer">Curso de Contabilidade Professor Moreira • WhatsApp (61) 98532-3574</div>
 </div>
+
 <script>
-function filtrar(){
-  var termo = document.getElementById("busca").value.toLowerCase().trim();
-  var linhas = document.querySelectorAll("#tabela tbody tr");
-  linhas.forEach(function(tr){
-    var texto = tr.textContent.toLowerCase();
-    tr.style.display = texto.includes(termo) ? "" : "none";
-  });
+const slides = [{"title": "REGRAS DE OURO DOS LANÇAMENTOS", "badge": "Comece por aqui", "body": "\n<div class=\"goldbox\">\n  <h3>ATIVO</h3>\n  <p>⬆ Aumenta → <span class=\"deb\">DÉBITO</span></p>\n  <p>⬇ Diminui → <span class=\"cred\">CRÉDITO</span></p>\n</div>\n<div class=\"goldbox\">\n  <h3>PASSIVO</h3>\n  <p>⬆ Aumenta → <span class=\"cred\">CRÉDITO</span></p>\n  <p>⬇ Diminui → <span class=\"deb\">DÉBITO</span></p>\n</div>\n<div class=\"goldbox\">\n  <h3>PATRIMÔNIO LÍQUIDO</h3>\n  <p>⬆ Aumenta → <span class=\"cred\">CRÉDITO</span></p>\n  <p>⬇ Diminui → <span class=\"deb\">DÉBITO</span></p>\n</div>\n<div class=\"goldbox\">\n  <h3>RECEITAS E DESPESAS</h3>\n  <p>Receitas aumentam → <span class=\"cred\">CRÉDITO</span></p>\n  <p>Despesas aumentam → <span class=\"deb\">DÉBITO</span></p>\n</div>\n"}, {"title": "REGRA DO DINHEIRO", "badge": "Caixa/Banco", "body": "\n<div class=\"mental\">\n  <h3>ENTROU DINHEIRO NA EMPRESA</h3>\n  <p>Vendeu à vista, recebeu cliente, recebeu juros, contratou empréstimo.</p>\n  <div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n</div>\n<div class=\"mental\">\n  <h3>SAIU DINHEIRO DA EMPRESA</h3>\n  <p>Comprou, adquiriu, pagou fornecedor, pagou despesa ou quitou obrigação.</p>\n  <div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div>\n</div>\n"}, {"title": "REGRA DA COMPETÊNCIA", "badge": "Sem dinheiro agora", "body": "\n<p class=\"big\">Quando a questão falar em: <b>reconhecer, apropriar, registrar, provisionar, ajustar ou contabilizar</b>, pode não haver entrada ou saída de dinheiro.</p>\n<div class=\"mental\">\n  <h3>SE FOR DESPESA</h3>\n  <div class=\"entry\"><span class=\"deb\">D</span> – Despesa</div>\n</div>\n<div class=\"mental\">\n  <h3>SE FOR RECEITA</h3>\n  <div class=\"entry\"><span class=\"cred\">C</span> – Receita</div>\n</div>\n"}, {"title": "CAPITAL SOCIAL", "badge": "Constituição", "body": "\n<div class=\"mental\">\n<h3>Subscrição de Capital</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Capital a Integralizar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Capital Social Subscrito</div>\n<p>Sócios assumem a obrigação de integralizar.</p>\n</div>\n<div class=\"mental\">\n<h3>Integralização em dinheiro</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Capital a Integralizar</div>\n</div>\n<div class=\"mental\">\n<h3>Integralização em bens</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Imóveis / Equipamentos / Terrenos</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Capital a Integralizar</div>\n<p>Registrar pelo valor justo do bem.</p>\n</div>\n"}, {"title": "COMPRAS DE MERCADORIAS", "badge": "Estoque", "body": "\n<div class=\"mental\"><h3>Compra sem impostos</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Estoques</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa/Banco ou Fornecedores</div></div>\n<div class=\"mental\"><h3>Compra com impostos recuperáveis</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Estoques</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – ICMS a Recuperar</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – PIS/COFINS a Recuperar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa/Banco ou Fornecedores</div></div>\n"}, {"title": "VENDAS DE MERCADORIAS", "badge": "Receita + CMV", "body": "\n<div class=\"mental\"><h3>Venda à vista ou a prazo</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Clientes</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Vendas</div></div>\n<div class=\"mental\"><h3>Baixa do estoque</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – CMV</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Estoques</div></div>\n<div class=\"mental\"><h3>Venda com impostos</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Impostos sobre Vendas</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Impostos a Recolher</div></div>\n"}, {"title": "VENDA COM JUROS / AVP", "badge": "NBC TG 12", "body": "\n<div class=\"mental\"><h3>Reconhecimento inicial com AVP</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Clientes</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Serviços</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Juros a Apropriar (AVP)</div>\n<p>Clientes fica pelo valor total. Receita fica pelo valor presente. Juros embutidos ficam a apropriar.</p>\n</div>\n<div class=\"mental\"><h3>Apropriação dos juros pelo decurso do prazo</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Juros a Apropriar (AVP)</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita Financeira</div>\n</div>\n<div class=\"macete\">MACETE: Clientes = total | Receita = valor presente | Juros = diferença a apropriar.</div>\n"}, {"title": "SITUAÇÕES CLÁSSICAS DA FGV", "badge": "Entrega x Recebimento", "body": "\n<table>\n<tr><th>Situação</th><th>Débito</th><th>Crédito</th></tr>\n<tr><td>Entregou e recebeu</td><td>Caixa</td><td>Receita</td></tr>\n<tr><td>Entregou e não recebeu</td><td>Duplicatas a Receber</td><td>Receita</td></tr>\n<tr><td>Recebeu e não entregou</td><td>Caixa</td><td>Receita Antecipada</td></tr>\n<tr><td>Faturou, não entregou e não recebeu</td><td>Duplicatas a Receber</td><td>Faturamento para Entrega Futura</td></tr>\n</table>\n"}, {"title": "ADIANTAMENTO A FORNECEDOR", "badge": "Ativo", "body": "\n<div class=\"mental\"><h3>Pagamento antecipado ao fornecedor</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Adiantamento a Fornecedores</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div>\n<p>Representa direito da empresa. Classificação: Ativo Circulante.</p></div>\n<div class=\"mental\"><h3>Recebimento das mercadorias</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Estoques / Mercadorias</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Adiantamento a Fornecedores</div></div>\n"}, {"title": "ADIANTAMENTO DE CLIENTES", "badge": "Passivo", "body": "\n<div class=\"mental\"><h3>Cliente pagou antes da entrega</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Adiantamento de Clientes</div>\n<p>Representa obrigação da empresa. Classificação: Passivo Circulante.</p></div>\n<div class=\"mental\"><h3>Entrega da mercadoria/serviço</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Adiantamento de Clientes</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Vendas / Serviços</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – CMV</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Estoques</div></div>\n"}, {"title": "DUPLICATAS A RECEBER", "badge": "Clientes", "body": "\n<div class=\"mental\"><h3>Emissão de duplicata</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Duplicatas a Receber</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Vendas / Serviços</div></div>\n<div class=\"mental\"><h3>Recebimento nominal</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Duplicatas a Receber</div></div>\n<div class=\"mental\"><h3>Recebimento com juros</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Duplicatas a Receber</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Juros</div></div>\n"}, {"title": "RECEBIMENTO COM DESCONTO", "badge": "Desconto concedido", "body": "\n<div class=\"mental\">\n<h3>Cliente paga com desconto</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Desconto Concedido / Despesa Financeira</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Duplicatas a Receber / Clientes</div>\n<p>Para quem recebe menos, o desconto é despesa.</p>\n</div>\n"}, {"title": "DUPLICATAS A PAGAR", "badge": "Fornecedores", "body": "\n<div class=\"mental\"><h3>Pagamento nominal</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Duplicatas a Pagar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n<div class=\"mental\"><h3>Pagamento com juros</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Duplicatas a Pagar</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Juros</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n<div class=\"mental\"><h3>Pagamento com desconto obtido</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Duplicatas a Pagar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Desconto Obtido</div></div>\n"}, {"title": "PCLD / EPCLD", "badge": "Perdas com clientes", "body": "\n<div class=\"mental\"><h3>Provisão / estimativa</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com Perdas de Créditos</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – PCLD / EPCLD</div>\n<p>Conta retificadora do Ativo.</p></div>\n<div class=\"mental\"><h3>Baixa com provisão</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – PCLD / EPCLD</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Duplicatas a Receber</div></div>\n<div class=\"mental\"><h3>Baixa sem provisão</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com Perdas de Créditos</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Duplicatas a Receber</div></div>\n"}, {"title": "DUPLICATAS DESCONTADAS", "badge": "Banco antecipa", "body": "\n<div class=\"mental\"><h3>Operação de desconto</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Encargos Financeiros a Transcorrer</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Duplicatas Descontadas</div></div>\n<div class=\"mental\"><h3>Apropriação dos juros</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Juros</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Encargos Financeiros a Transcorrer</div></div>\n<div class=\"mental\"><h3>Depois do vencimento</h3>\n<p>Cliente paga: D – Duplicatas Descontadas / C – Clientes</p>\n<p>Cliente não paga: D – Duplicatas Descontadas / C – Banco</p>\n</div>\n"}, {"title": "EMPRÉSTIMOS E FINANCIAMENTOS", "badge": "Passivo", "body": "\n<div class=\"mental\"><h3>Contratação</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Empréstimos a Pagar</div></div>\n<div class=\"mental\"><h3>Operação com encargos a transcorrer</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Encargos Financeiros a Transcorrer</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Empréstimos / Financiamentos a Pagar</div></div>\n<div class=\"mental\"><h3>Pagamento</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Empréstimos a Pagar</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Juros</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n"}, {"title": "FOLHA DE PAGAMENTO", "badge": "Salários", "body": "\n<div class=\"mental\"><h3>Registro da folha</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com Salários</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Encargos Sociais</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Salários a Pagar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – INSS / FGTS / IRRF a Recolher</div></div>\n<div class=\"mental\"><h3>Pagamento da folha</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Salários a Pagar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n<div class=\"mental\"><h3>Pagamento dentro do próprio mês</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Salários</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n"}, {"title": "ENCARGOS, FÉRIAS E 13º", "badge": "Provisões", "body": "\n<div class=\"mental\"><h3>Recolhimento dos encargos</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – INSS / FGTS / IRRF a Recolher</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n<div class=\"mental\"><h3>Provisão de férias</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com Férias</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Provisão de Férias a Pagar</div></div>\n<div class=\"mental\"><h3>Provisão de 13º salário</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com 13º Salário</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Provisão de 13º Salário a Pagar</div></div>\n<div class=\"mental\"><h3>Pagamento</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Provisão de Férias / 13º</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n"}, {"title": "SEGUROS E DESPESAS ANTECIPADAS", "badge": "Ativo primeiro", "body": "\n<div class=\"mental\"><h3>Pagamento antecipado</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Seguro Antecipado / Despesa Paga Antecipadamente</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div>\n<p>Pagamento antes da utilização: fica no Ativo.</p></div>\n<div class=\"mental\"><h3>Apropriação da despesa</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Seguros</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Seguro Antecipado / Despesa Paga Antecipadamente</div>\n<p>Rateio proporcional ao período de cobertura.</p></div>\n"}, {"title": "DESPESAS POR COMPETÊNCIA", "badge": "Reconhecer antes de pagar", "body": "\n<div class=\"mental\"><h3>Energia, aluguel e outras despesas</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Energia / Aluguel</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Energia a Pagar / Aluguel a Pagar</div></div>\n<div class=\"mental\"><h3>Pagamento posterior</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Energia a Pagar / Aluguel a Pagar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n"}, {"title": "DEPRECIAÇÃO", "badge": "Retificadora do Ativo", "body": "\n<div class=\"mental\"><h3>Reconhecimento da depreciação</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa de Depreciação</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Depreciação Acumulada</div>\n<p>Depreciação acumulada é conta retificadora do Ativo Imobilizado.</p></div>\n"}, {"title": "ICMS E IMPOSTOS", "badge": "Recuperar x Recolher", "body": "\n<div class=\"mental\"><h3>ICMS na compra</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – ICMS a Recuperar</div>\n<p>Direito da empresa.</p></div>\n<div class=\"mental\"><h3>ICMS na venda</h3>\n<div class=\"entry\"><span class=\"cred\">C</span> – ICMS a Recolher</div>\n<p>Obrigação da empresa.</p></div>\n<div class=\"mental\"><h3>Apuração do ICMS</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – ICMS a Recolher</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – ICMS a Recuperar</div>\n<p>Zera o menor.</p></div>\n<div class=\"mental\"><h3>Recolhimento</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – ICMS a Recolher</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n"}, {"title": "IMPOSTO DE RENDA", "badge": "Provisão e pagamento", "body": "\n<div class=\"mental\"><h3>Reconhecimento da despesa de IR</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com Provisão de IR</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – IR a Pagar / IR a Recolher</div></div>\n<div class=\"mental\"><h3>Pagamento do IR</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – IR a Pagar / IR a Recolher</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n"}, {"title": "IMOBILIZADO", "badge": "Aquisição e venda", "body": "\n<div class=\"mental\"><h3>Aquisição à vista</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Imóveis / Móveis / Veículos</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n<div class=\"mental\"><h3>Aquisição parte à vista e a prazo</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Imobilizado</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Contas a Pagar</div></div>\n<div class=\"mental\"><h3>Venda de imobilizado</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Venda de Imobilizado</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Custo / Valor Contábil do Imobilizado</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Depreciação Acumulada</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Imobilizado</div></div>\n"}, {"title": "PERDAS EM ATIVOS", "badge": "Estoques e impairment", "body": "\n<div class=\"mental\"><h3>Perda de estoque</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Perdas por Estoques</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Estoques / Perda Estimada</div></div>\n<div class=\"mental\"><h3>Impairment</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Despesa com Perda por Impairment</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Perda Estimada por Impairment</div></div>\n<div class=\"mental\"><h3>Reversão do impairment</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Perda Estimada por Impairment</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita de Reversão de Perda</div></div>\n"}, {"title": "RESERVAS E RESULTADO", "badge": "Patrimônio Líquido", "body": "\n<div class=\"mental\"><h3>Constituição de reservas</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Lucros Acumulados</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Reservas de Lucros / Legal / Estatutária / Contingência</div></div>\n<div class=\"mental\"><h3>Reversão de reservas</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Reservas</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Lucros Acumulados</div></div>\n<div class=\"mental\"><h3>Lucro líquido do exercício</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Lucro Líquido / ARE</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Lucros Acumulados</div></div>\n<div class=\"mental\"><h3>Prejuízo do exercício</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Lucros Acumulados</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Prejuízo do Exercício / ARE</div></div>\n"}, {"title": "DIVIDENDOS", "badge": "Distribuição", "body": "\n<div class=\"mental\"><h3>Distribuição de dividendos</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Lucros Acumulados / Reservas</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Dividendos a Pagar</div></div>\n<div class=\"mental\"><h3>Pagamento dos dividendos</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Dividendos a Pagar</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div></div>\n<div class=\"mental\"><h3>Dividendos a receber</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Dividendos Propostos a Receber</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Receita / Investimentos</div></div>\n<div class=\"mental\"><h3>Recebimento</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Dividendos Propostos a Receber</div></div>\n"}, {"title": "AÇÕES EM TESOURARIA", "badge": "Retificadora do PL", "body": "\n<div class=\"mental\"><h3>Aquisição</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Ações em Tesouraria</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa / Banco</div>\n<p>Conta retificadora do Patrimônio Líquido.</p></div>\n<div class=\"mental\"><h3>Venda com lucro</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Ações em Tesouraria</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Reserva de Capital</div></div>\n<div class=\"mental\"><h3>Venda com prejuízo</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Caixa / Banco</div>\n<div class=\"entry\"><span class=\"deb\">D</span> – Reservas de Lucros</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Ações em Tesouraria</div></div>\n"}, {"title": "DEPÓSITO BANCÁRIO", "badge": "Caixa para Banco", "body": "\n<div class=\"mental\">\n<h3>Transferência interna de recursos</h3>\n<div class=\"entry\"><span class=\"deb\">D</span> – Banco</div>\n<div class=\"entry\"><span class=\"cred\">C</span> – Caixa</div>\n<p>Não há receita nem despesa. Apenas troca entre contas do Ativo.</p>\n</div>\n"}, {"title": "DECORAÇÃO EXPRESS PARA O CFC", "badge": "Resumo final", "body": "\n<div class=\"macete\">Comprou → Estoque</div>\n<div class=\"macete\">Vendeu → Receita + CMV</div>\n<div class=\"macete\">Recebeu → Débito em Caixa/Banco</div>\n<div class=\"macete\">Pagou → Crédito em Caixa/Banco</div>\n<div class=\"macete\">Despesa → Débito</div>\n<div class=\"macete\">Receita → Crédito</div>\n<div class=\"macete\">Adiantamento a fornecedor → Ativo</div>\n<div class=\"macete\">Adiantamento de cliente → Passivo</div>\n<div class=\"macete\">PCLD / EPCLD → Retificadora do Ativo</div>\n<div class=\"macete\">Depreciação acumulada → Retificadora do Ativo</div>\n<div class=\"macete\">Ações em tesouraria → Retificadora do PL</div>\n"}, {"title": "FIM DO MAPA MENTAL", "badge": "Professor Moreira", "body": "\n<div class=\"final\">\n  <h2>LANÇAMENTOS CONTÁBEIS NA PALMA DA MÃO</h2>\n  <p>Revise pelas setas, volte quando precisar e reinicie para estudar novamente.</p>\n  <p><b>Curso de Contabilidade Professor Moreira</b></p>\n  <p>WhatsApp: (61) 98532-3574</p>\n</div>\n"}];
+let current = Number(localStorage.getItem("lancamentos_mapa_current") || 0);
+if (current < 0 || current >= slides.length) current = 0;
+
+function render(){
+  const s = slides[current];
+  document.getElementById("card").innerHTML = `<span class="badge">${s.badge}</span><h2>${s.title}</h2>${s.body}`;
+  document.getElementById("counter").textContent = `Tela ${current + 1} de ${slides.length}`;
+  document.getElementById("progress").style.width = `${((current + 1) / slides.length) * 100}%`;
+  localStorage.setItem("lancamentos_mapa_current", current);
+  document.getElementById("card").scrollTop = 0;
 }
-function limpar(){
-  document.getElementById("busca").value = "";
-  filtrar();
+function nextSlide(){
+  if(current < slides.length - 1) {
+    current++;
+    render();
+  }
 }
+function prevSlide(){
+  if(current > 0) {
+    current--;
+    render();
+  }
+}
+function restart(){
+  current = 0;
+  render();
+}
+document.addEventListener("keydown", function(e){
+  if(e.key === "ArrowRight") nextSlide();
+  if(e.key === "ArrowLeft") prevSlide();
+  if(e.key === "Home") restart();
+});
+render();
 </script>
 </body>
 </html>
